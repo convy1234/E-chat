@@ -1,0 +1,706 @@
+{% extends 'chatseal/base.html' %}
+
+{% block title %}Dashboard | ChatSeal{% endblock %}
+
+{% block extra_css %}
+
+    <style>
+    
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .nav-section {
+            margin-bottom: 25px;
+        }
+
+        .nav-section h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: #bdc3c7;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: #fff;
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #2c3e50;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .platform-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #E4405F;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #d32f4d;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #00a400;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #009400;
+            transform: translateY(-2px);
+        }
+
+        /* Connection Status */
+        .connection-status {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-left: 4px solid #E4405F;
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .status-header h2 {
+            color: #2c3e50;
+            font-size: 20px;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: #f8f9fa;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #e74c3c;
+        }
+
+        .status-dot.connected {
+            background: #27ae60;
+        }
+
+        .status-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .status-info h3 {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .status-info p {
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Analytics Cards */
+        .analytics-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .analytics-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid #E4405F;
+        }
+
+        .analytics-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-header h3 {
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .card-icon {
+            width: 24px;
+            height: 24px;
+            opacity: 0.7;
+        }
+
+        .card-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .card-change {
+            font-size: 14px;
+            color: #27ae60;
+            font-weight: 600;
+        }
+
+        .card-change.negative {
+            color: #e74c3c;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .quick-actions h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .action-btn {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: #2c3e50;
+            text-align: left;
+        }
+
+        .action-btn:hover {
+            background: #E4405F;
+            color: white;
+            border-color: #E4405F;
+            transform: translateY(-2px);
+        }
+
+        /* Connected Accounts */
+        .connected-accounts {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .accounts-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .accounts-header h2 {
+            color: #2c3e50;
+            font-size: 20px;
+        }
+
+        .accounts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .account-card {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .account-card:hover {
+            border-color: #E4405F;
+            transform: translateY(-2px);
+        }
+
+        .account-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .account-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .account-info h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .account-info p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+
+        .account-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #7f8c8d;
+        }
+
+        .empty-state .icon {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        /* Content Types */
+        .content-types {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .content-types h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .type-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .type-btn {
+            padding: 20px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .type-btn:hover {
+            background: #E4405F;
+            color: white;
+            border-color: #E4405F;
+            transform: translateY(-2px);
+        }
+
+        .type-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+            .status-content {
+                grid-template-columns: 1fr;
+            }
+            .analytics-cards {
+                grid-template-columns: 1fr;
+            }
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+            .account-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+{% endblock%}
+
+
+
+
+{% block content %}
+
+      <!-- Main Content -->
+            <!-- Header -->
+            <div class="header">
+                <h1>
+                    <svg class="platform-icon" viewBox="0 0 24 24" fill="#E4405F">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/>
+                    </svg>
+                    Instagram Manager
+                </h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary">
+                        <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                        </svg>
+                        Create Post
+                    </button>
+                    <button class="btn btn-success">
+                        <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM9.29 16.29L5.7 12.7c-.39-.39-.39-1.02 0-1.41.39-.39 1.02-.39 1.41 0L10 14.17l6.88-6.88c.39-.39 1.02-.39 1.41 0 .39.39.39 1.02 0 1.41l-7.59 7.59c-.38.39-1.02.39-1.41 0z"/>
+                        </svg>
+                        Connect Account
+                    </button>
+                </div>
+            </div>
+
+            <!-- Connection Status -->
+            <div class="connection-status">
+                <div class="status-header">
+                    <h2>Connection Status</h2>
+                    <div class="status-indicator">
+                        <div class="status-dot"></div>
+                        <span>Not Connected</span>
+                    </div>
+                </div>
+                <div class="status-content">
+                    <div class="status-info">
+                        <h3>Account Status</h3>
+                        <p>No Instagram account connected</p>
+                    </div>
+                    <div class="status-info">
+                        <h3>Last Updated</h3>
+                        <p>Never</p>
+                    </div>
+                    <div class="status-info">
+                        <h3>Permissions</h3>
+                        <p>No permissions granted</p>
+                    </div>
+                    <div class="status-info">
+                        <h3>API Status</h3>
+                        <p>Ready to connect</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Cards -->
+            <div class="analytics-cards">
+                <div class="analytics-card">
+                    <div class="card-header">
+                        <h3>Followers</h3>
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="#E4405F">
+                            <path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/>
+                        </svg>
+                    </div>
+                    <div class="card-value">0</div>
+                    <div class="card-change">+0%</div>
+                </div>
+
+                <div class="analytics-card">
+                    <div class="card-header">
+                        <h3>Engagement Rate</h3>
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="#E4405F">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                        </svg>
+                    </div>
+                    <div class="card-value">0%</div>
+                    <div class="card-change">+0%</div>
+                </div>
+
+                <div class="analytics-card">
+                    <div class="card-header">
+                        <h3>Posts</h3>
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="#E4405F">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                        </svg>
+                    </div>
+                    <div class="card-value">0</div>
+                    <div class="card-change">0 this month</div>
+                </div>
+
+                <div class="analytics-card">
+                    <div class="card-header">
+                        <h3>Stories</h3>
+                        <svg class="card-icon" viewBox="0 0 24 24" fill="#E4405F">
+                            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/>
+                            <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                        </svg>
+                    </div>
+                    <div class="card-value">0</div>
+                    <div class="card-change">0 active</div>
+                </div>
+            </div>
+
+            <!-- Content Types -->
+            <div class="content-types">
+                <h2>Content Types</h2>
+                <div class="type-buttons">
+                    <button class="type-btn">
+                        <svg class="type-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                        </svg>
+                        Feed Post
+                    </button>
+                    <button class="type-btn">
+                        <svg class="type-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/>
+                        </svg>
+                        Story
+                    </button>
+                    <button class="type-btn">
+                        <svg class="type-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 15v4c0 .55-.45 1-1 1H5c-.55 0-1-.45-1-1V7c0-.55.45-1 1-1h3.02c.55 0 1-.45 1-1s-.45-1-1-1H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-5c0-.55-.45-1-1-1s-1 .45-1 1z"/>
+                        </svg>
+                        Reel
+                    </button>
+                    <button class="type-btn">
+                        <svg class="type-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/>
+                        </svg>
+                        IGTV
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h2>Quick Actions</h2>
+                <div class="action-buttons">
+                    <button class="action-btn">
+                        <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                        </svg>
+                        Create Post
+                    </button>
+                    <button class="action-btn">
+                        <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/>
+                            <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                        </svg>
+                        Schedule Content
+                    </button>
+                    <button class="action-btn">
+                        <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/>
+                        </svg>
+                        View Insights
+                    </button>
+                    <button class="action-btn">
+                        <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM8 17.5a1.5 1.5 0 01-3 0 1.5 1.5 0 013 0zm1.5-7a1.5 1.5 0 010-3 1.5 1.5 0 010 3zm5 0a1.5 1.5 0 010-3 1.5 1.5 0 010 3zm1.5 7a1.5 1.5 0 01-3 0 1.5 1.5 0 013 0z"/>
+                        </svg>
+                        Manage Accounts
+                    </button>
+                </div>
+            </div>
+
+            <!-- Connected Accounts -->
+            <div class="connected-accounts">
+                <div class="accounts-header">
+                    <h2>Connected Accounts</h2>
+                </div>
+                <div class="empty-state">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/>
+                    </svg>
+                    <h3>No Instagram Accounts Connected</h3>
+                    <p>Connect your Instagram account to start managing your content</p>
+                    <button class="btn btn-primary" style="margin-top: 20px;">
+                        Connect Instagram Account
+                    </button>
+                </div>
+            </div>
+        </div>
+
+         <script>
+        // Simple connection status toggle for demo
+        document.addEventListener('DOMContentLoaded', function() {
+            const connectBtn = document.querySelector('.btn-success');
+            const statusDot = document.querySelector('.status-dot');
+            const statusText = document.querySelector('.status-indicator span');
+            const emptyState = document.querySelector('.empty-state');
+            
+            connectBtn.addEventListener('click', function() {
+                // Toggle connection status
+                if (statusDot.classList.contains('connected')) {
+                    statusDot.classList.remove('connected');
+                    statusText.textContent = 'Not Connected';
+                    emptyState.style.display = 'block';
+                } else {
+                    statusDot.classList.add('connected');
+                    statusText.textContent = 'Connected';
+                    emptyState.style.display = 'none';
+                    
+                    // Add some demo accounts
+                    const accountsGrid = document.querySelector('.accounts-grid');
+                    if (accountsGrid) {
+                        accountsGrid.innerHTML = `
+                            <div class="account-card">
+                                <div class="account-header">
+                                    <div class="account-avatar">IG</div>
+                                    <div class="account-info">
+                                        <h3>@mybrand</h3>
+                                        <p>Business Account • 15.2K followers</p>
+                                    </div>
+                                </div>
+                                <div class="account-stats">
+                                    <div class="stat">
+                                        <div class="stat-value">245</div>
+                                        <div class="stat-label">Posts</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="stat-value">15.2K</div>
+                                        <div class="stat-label">Followers</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="stat-value">4.2%</div>
+                                        <div class="stat-label">Engagement</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="account-card">
+                                <div class="account-header">
+                                    <div class="account-avatar">CS</div>
+                                    <div class="account-info">
+                                        <h3>@chatseal</h3>
+                                        <p>Creator Account • 8.7K followers</p>
+                                    </div>
+                                </div>
+                                <div class="account-stats">
+                                    <div class="stat">
+                                        <div class="stat-value">89</div>
+                                        <div class="stat-label">Posts</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="stat-value">8.7K</div>
+                                        <div class="stat-label">Followers</div>
+                                    </div>
+                                    <div class="stat">
+                                        <div class="stat-value">6.8%</div>
+                                        <div class="stat-label">Engagement</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                }
+            });
+        });
+    </script>
+
+{% endblock %}  
+   
